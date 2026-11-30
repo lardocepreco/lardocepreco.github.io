@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lar Doce Preço · Achados pra casa</title>
+<meta name="description" content="Achados bons e baratos pra casa, garimpados todo dia. Entre no canal de ofertas do Lar Doce Preço.">
+<meta property="og:title" content="Lar Doce Preço">
+<meta property="og:description" content="Achados bons e baratos pra casa, garimpados todo dia.">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#C8553D">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracota: #C8553D;
+    --terracota-escuro: #A9432E;
+    --creme: #FFF4E6;
+    --amarelo: #FFC93C;
+    --texto: #2B2B2B;
+    --cinza: #8A8A8A;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--terracota);
+    color: var(--creme);
+    font: 400 16px/1.5 Inter, system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+  main {
+    width: 100%;
+    max-width: 440px;
+    padding: 48px 20px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .avatar {
+    width: 104px; height: 104px;
+    border-radius: 50%;
+    border: 4px solid var(--creme);
+  }
+  h1 {
+    font: 800 2.25rem/1.1 Montserrat, sans-serif;
+    letter-spacing: -0.02em;
+    margin: 18px 0 6px;
+  }
+  .promessa {
+    margin: 0 0 36px;
+    max-width: 30ch;
+    opacity: .92;
+  }
+
+  /* A etiqueta: o botão principal tem forma de etiqueta de preço pendurada */
+  .etiqueta {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 22px 28px 22px 64px;
+    background: var(--amarelo);
+    color: var(--texto);
+    text-decoration: none;
+    text-align: left;
+    clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%);
+    border-radius: 10px 0 0 10px;
+    transform-origin: 30px 50%;
+    transform: rotate(-2deg);
+    animation: balanca 1.6s cubic-bezier(.3,1.6,.5,1) .2s both;
+  }
+  .etiqueta::before { /* furo da etiqueta */
+    content: "";
+    position: absolute;
+    left: 24px; top: 50%;
+    width: 18px; height: 18px;
+    margin-top: -9px;
+    border-radius: 50%;
+    background: var(--terracota);
+  }
+  .etiqueta strong {
+    display: block;
+    font: 800 1.25rem/1.2 Montserrat, sans-serif;
+  }
+  .etiqueta span { font-size: .9rem; }
+  .etiqueta:hover, .etiqueta:focus-visible { background: #FFD45F; }
+  @keyframes balanca {
+    0% { transform: rotate(-14deg); }
+    100% { transform: rotate(-2deg); }
+  }
+
+  .links {
+    width: 100%;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .links a {
+    display: block;
+    padding: 14px 18px;
+    border: 2px solid var(--creme);
+    border-radius: 999px;
+    color: var(--creme);
+    text-decoration: none;
+    font: 600 1rem/1.2 Montserrat, sans-serif;
+  }
+  .links a:hover, .links a:focus-visible { background: var(--creme); color: var(--terracota); }
+
+  /* Ofertas de hoje: preenchido pelo bot via ofertas.json; some quando não há ofertas */
+  .ofertas { width: 100%; margin-top: 44px; text-align: left; }
+  .ofertas[hidden] { display: none; }
+  .ofertas h2 { font: 800 1.35rem/1.2 Montserrat, sans-serif; margin: 0 0 4px; }
+  .ofertas .atualizado { margin: 0 0 14px; font-size: .85rem; opacity: .85; }
+  .oferta {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: var(--creme);
+    color: var(--texto);
+    border-radius: 14px;
+    text-decoration: none;
+  }
+  .oferta img { width: 76px; height: 76px; object-fit: cover; border-radius: 10px; background: #eee; }
+  .oferta .nome { font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .oferta .de { color: var(--cinza); text-decoration: line-through; font-size: .85rem; margin-right: 6px; }
+  .oferta .por { font: 800 1.05rem Montserrat, sans-serif; color: var(--terracota-escuro); }
+  .oferta:hover, .oferta:focus-visible { outline: 3px solid var(--amarelo); }
+
+  footer {
+    margin-top: 44px;
+    font-size: .8rem;
+    line-height: 1.5;
+    opacity: .85;
+    max-width: 36ch;
+  }
+  a:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .etiqueta { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img class="avatar" src="logo.png" alt="Logo do Lar Doce Preço: uma casinha com etiqueta de preço">
+  <h1>Lar Doce Preço</h1>
+  <p class="promessa">Achados bons e baratos pra casa, garimpados todo dia.</p>
+
+  <a class="etiqueta" id="cta-telegram" href="https://t.me/lardocepreco">
+    <strong>Entrar no canal de ofertas</strong>
+    <span>No Telegram, de graça.</span>
+  </a>
+
+  <ul class="links" id="links"></ul>
+
+  <section class="ofertas" id="ofertas" hidden aria-labelledby="titulo-ofertas">
+    <h2 id="titulo-ofertas">Ofertas de hoje</h2>
+    <p class="atualizado" id="atualizado"></p>
+    <div id="lista-ofertas"></div>
+  </section>
+
+  <footer>
+    #publi: recebemos comissão pelas compras feitas pelos links, sem custo extra pra você. Preços e estoque podem mudar a qualquer momento.
+    Esta página não coleta seus dados.
+  </footer>
+</main>
+
+<script>
+  // Links da marca. Deixe null o que ainda não existe e o botão não aparece.
+  const LINKS = [
+    { texto: "Canal no WhatsApp", url: null },
+    { texto: "Pinterest", url: "https://br.pinterest.com/lardocepreco/" },
+    { texto: "YouTube", url: "https://www.youtube.com/@lardocepreco" },
+    { texto: "TikTok", url: "https://www.tiktok.com/@lardoceprecooficial" },
+    { texto: "Instagram", url: "https://www.instagram.com/lardocepreco/" },
+  ];
+
+  const ul = document.getElementById("links");
+  for (const l of LINKS) {
+    if (!l.url) continue;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = l.url;
+    a.textContent = l.texto;
+    a.rel = "noopener";
+    li.appendChild(a);
+    ul.appendChild(li);
+  }
+
+  // Ofertas de hoje: o bot grava ofertas.json ao lado desta página.
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  fetch("ofertas.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(dados => {
+      if (!dados || !Array.isArray(dados.ofertas) || dados.ofertas.length === 0) return;
+      const lista = document.getElementById("lista-ofertas");
+      for (const o of dados.ofertas.slice(0, 10)) {
+        const a = document.createElement("a");
+        a.className = "oferta";
+        a.href = o.link;
+        a.rel = "noopener sponsored";
+        const img = document.createElement("img");
+        img.src = o.imagem; img.alt = ""; img.loading = "lazy";
+        const info = document.createElement("div");
+        const nome = document.createElement("div");
+        nome.className = "nome"; nome.textContent = o.nome;
+        const preco = document.createElement("div");
+        if (o.precoDe && o.precoDe > o.preco) {
+          const de = document.createElement("span");
+          de.className = "de"; de.textContent = brl(o.precoDe);
+          preco.appendChild(de);
+        }
+        const por = document.createElement("span");
+        por.className = "por"; por.textContent = brl(o.preco);
+        preco.appendChild(por);
+        info.append(nome, preco);
+        a.append(img, info);
+        lista.appendChild(a);
+      }
+      if (dados.atualizadoEm) {
+        const d = new Date(dados.atualizadoEm);
+        document.getElementById("atualizado").textContent =
+          "Conferidas em " + d.toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      }
+      document.getElementById("ofertas").hidden = false;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
